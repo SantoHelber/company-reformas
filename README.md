@@ -14,15 +14,19 @@ assets/obras/           coloque aqui as fotos das obras
 assets/img/             logos (grafite e branco), marca e ícones
 ```
 
-## Adicionar fotos de obras
+## Galeria de obras
 
-1. Salve as fotos em `assets/obras/` (JPG, até ~1600px de largura).
-2. Adicione uma linha por foto em `assets/js/obras.js`:
-   ```js
-   { foto: "assets/obras/banheiro-mooca.jpg", titulo: "Banheiro completo", local: "Mooca, SP", servico: "Pisos e azulejos" },
-   ```
-A seção "Obras entregues" e o link "Obras" do menu só aparecem quando houver pelo menos uma foto.
-Se as fotos tiverem serviços diferentes, aparecem filtros por serviço.
+Edite `assets/js/obras.js` e adicione um item por obra. Dá para usar posts do Instagram, fotos salvas no site ou os dois:
+
+```js
+// Post do Instagram (perfil público): basta o link do post
+{ instagram: "https://www.instagram.com/p/CODIGO/", servico: "Pintura" },
+
+// Foto salva em assets/obras/
+{ foto: "assets/obras/banheiro-mooca.jpg", titulo: "Banheiro completo", local: "Mooca, SP", servico: "Pisos e azulejos" },
+```
+A seção "Obras entregues" e o link "Obras" do menu só aparecem quando houver pelo menos um item.
+Se houver serviços diferentes, aparecem filtros por serviço.
 
 ## Rodar localmente
 

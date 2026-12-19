@@ -1,11 +1,16 @@
 /*
-  Fotos das obras.
-  1. Coloque as fotos em assets/obras/ (JPG, de preferência com até 1600px de largura).
-  2. Adicione uma linha para cada foto na lista abaixo.
-  A seção "Obras entregues" só aparece no site quando houver pelo menos uma foto.
+  Galeria "Obras entregues".
+  A seção só aparece no site quando houver pelo menos um item na lista.
 
-  Exemplo:
-  { foto: "assets/obras/banheiro-mooca.jpg", titulo: "Banheiro completo", local: "Mooca, SP", servico: "Pisos e azulejos" },
+  Dá para usar dois tipos de item, misturados ou não:
+
+  1. Post do Instagram (o perfil precisa ser público). Basta copiar o link do post:
+     { instagram: "https://www.instagram.com/p/CODIGO/", servico: "Pintura" },
+
+  2. Foto salva no site (coloque o arquivo em assets/obras/):
+     { foto: "assets/obras/banheiro-mooca.jpg", titulo: "Banheiro completo", local: "Mooca, SP", servico: "Pisos e azulejos" },
+
+  "servico" é opcional e serve para os filtros por tipo de serviço.
 */
 window.OBRAS = [
 ];

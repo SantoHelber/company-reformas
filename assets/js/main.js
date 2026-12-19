@@ -37,8 +37,28 @@
     var lbImg = lightbox.querySelector("img");
     var lbLegenda = lightbox.querySelector(".lightbox__legenda");
 
+    var temInstagram = false;
     obras.forEach(function (o) {
       var li = document.createElement("li");
+      if (o.instagram) {
+        /* Post do Instagram: usa a incorporação oficial (o post precisa ser público) */
+        temInstagram = true;
+        li.className = "obras__insta";
+        li.dataset.servico = o.servico || "";
+        var bq = document.createElement("blockquote");
+        bq.className = "instagram-media";
+        bq.setAttribute("data-instgrm-permalink", o.instagram.split("?")[0]);
+        bq.setAttribute("data-instgrm-version", "14");
+        var a = document.createElement("a");
+        a.href = o.instagram;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = o.titulo || "Ver no Instagram";
+        bq.appendChild(a);
+        li.appendChild(bq);
+        lista.appendChild(li);
+        return;
+      }
       li.dataset.servico = o.servico || "";
       var legenda = (o.titulo || "") + (o.local ? " (" + o.local + ")" : "");
       li.innerHTML =
@@ -61,6 +81,14 @@
       });
       lista.appendChild(li);
     });
+
+    if (temInstagram) {
+      lista.classList.add("obras--insta");
+      var sc = document.createElement("script");
+      sc.async = true;
+      sc.src = "https://www.instagram.com/embed.js";
+      document.body.appendChild(sc);
+    }
 
     var servicos = [];
     obras.forEach(function (o) { if (o.servico && servicos.indexOf(o.servico) < 0) servicos.push(o.servico); });

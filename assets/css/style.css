@@ -240,6 +240,8 @@ p { margin: 0; }
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
 }
 .obras li[hidden] { display: none; }
+.obras--insta { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.obras__insta .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
 .obras button {
   display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
   text-align: left; font: inherit; color: inherit;
