@@ -1,0 +1,119 @@
+(function () {
+  "use strict";
+
+  var WHATSAPP = "5511988043085";
+
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* Números da trena, a cada 100px */
+  var fita = document.querySelector(".trena__fita");
+  function numerarTrena() {
+    if (!fita) return;
+    fita.querySelectorAll(".trena__num").forEach(function (n) { n.remove(); });
+    var largura = fita.offsetWidth;
+    for (var x = 100, n = 1; x < largura; x += 100, n++) {
+      var s = document.createElement("span");
+      s.className = "trena__num";
+      s.style.left = x + "px";
+      s.textContent = n * 10;
+      fita.appendChild(s);
+    }
+  }
+  numerarTrena();
+  var t;
+  window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(numerarTrena, 150); });
+
+  /* Galeria de obras */
+  var obras = Array.isArray(window.OBRAS) ? window.OBRAS : [];
+  var secao = document.getElementById("obras");
+  var link = document.querySelector("[data-obras-link]");
+  if (!obras.length) {
+    if (link) link.remove();
+  } else {
+    secao.hidden = false;
+    var lista = secao.querySelector(".obras");
+    var filtros = secao.querySelector(".obras__filtros");
+    var lightbox = document.getElementById("lightbox");
+    var lbImg = lightbox.querySelector("img");
+    var lbLegenda = lightbox.querySelector(".lightbox__legenda");
+
+    obras.forEach(function (o) {
+      var li = document.createElement("li");
+      li.dataset.servico = o.servico || "";
+      var legenda = (o.titulo || "") + (o.local ? " (" + o.local + ")" : "");
+      li.innerHTML =
+        '<button type="button"><figure><img loading="lazy" alt=""><figcaption></figcaption></figure></button>';
+      var img = li.querySelector("img");
+      img.src = o.foto;
+      img.alt = legenda;
+      var cap = li.querySelector("figcaption");
+      cap.textContent = o.titulo || "";
+      if (o.local) {
+        var sp = document.createElement("span");
+        sp.textContent = o.local;
+        cap.appendChild(sp);
+      }
+      li.querySelector("button").addEventListener("click", function () {
+        lbImg.src = o.foto;
+        lbImg.alt = legenda;
+        lbLegenda.textContent = legenda;
+        lightbox.showModal();
+      });
+      lista.appendChild(li);
+    });
+
+    var servicos = [];
+    obras.forEach(function (o) { if (o.servico && servicos.indexOf(o.servico) < 0) servicos.push(o.servico); });
+    if (servicos.length > 1) {
+      ["Todas"].concat(servicos).forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = s;
+        b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        b.addEventListener("click", function () {
+          filtros.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          lista.querySelectorAll("li").forEach(function (li) {
+            li.hidden = i !== 0 && li.dataset.servico !== s;
+          });
+        });
+        filtros.appendChild(b);
+      });
+    } else {
+      filtros.remove();
+    }
+
+    lightbox.querySelector(".lightbox__fechar").addEventListener("click", function () { lightbox.close(); });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.close(); });
+  }
+
+  /* Formulário: monta a mensagem e abre o WhatsApp */
+  var form = document.getElementById("form-orcamento");
+  var erro = document.getElementById("form-erro");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = form.nome.value.trim();
+    if (!nome) {
+      erro.textContent = "Escreva seu nome para o Rogério saber com quem está falando.";
+      erro.hidden = false;
+      form.nome.setAttribute("aria-invalid", "true");
+      form.nome.focus();
+      return;
+    }
+    erro.hidden = true;
+    form.nome.removeAttribute("aria-invalid");
+
+    var servicos = Array.prototype.map.call(
+      form.querySelectorAll('input[name="servico"]:checked'),
+      function (c) { return c.value; }
+    );
+    var linhas = ["Olá Rogério, vim pelo site e quero um orçamento.", "", "Nome: " + nome];
+    var bairro = form.bairro.value.trim();
+    if (bairro) linhas.push("Local: " + bairro);
+    if (servicos.length) linhas.push("Serviços: " + servicos.join(", "));
+    var msg = form.mensagem.value.trim();
+    if (msg) linhas.push("", msg);
+
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
+  });
+})();
