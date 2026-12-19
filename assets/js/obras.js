@@ -13,4 +13,7 @@
   "servico" é opcional e serve para os filtros por tipo de serviço.
 */
 window.OBRAS = [
+  { instagram: "https://www.instagram.com/reel/DCB6d5Kx03F/" },
+  { instagram: "https://www.instagram.com/p/C2KbroKuqnS/" },
+  { instagram: "https://www.instagram.com/reel/C2PREB9ufXH/" },
 ];
