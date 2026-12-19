@@ -78,7 +78,8 @@ p { margin: 0; }
   font-size: .95rem; font-stretch: 85%; line-height: 1.1;
 }
 .topo__icone { width: 50px; height: 28px; flex: none; }
-.topo__marca strong { display: block; font-size: 1.25rem; font-weight: 850; font-stretch: 100%; }
+.topo__marca strong { display: block; font-size: 1.45rem; font-weight: 900; font-stretch: 84%; text-transform: uppercase; line-height: .9; letter-spacing: .015em; color: var(--carvao); }
+.topo__marca span { text-transform: uppercase; letter-spacing: .14em; font-size: .68rem; font-weight: 700; font-stretch: 100%; }
 .topo__nav { display: flex; gap: 1.6rem; margin-left: auto; }
 .topo__nav a {
   text-decoration: none; font-weight: 600; color: var(--texto-suave);
@@ -90,7 +91,7 @@ p { margin: 0; }
   .topo .btn { margin-left: auto; }
 }
 @media (max-width: 420px) {
-  .topo__marca span { font-size: .8rem; }
+  .topo__marca span { font-size: .56rem; letter-spacing: .08em; white-space: nowrap; }
   .topo .btn { padding: .5rem .75rem; }
 }
 
@@ -151,16 +152,18 @@ p { margin: 0; }
 }
 
 /* Logo: marca vetorizada + nome em texto (nítido em qualquer tamanho) */
-.logo { display: flex; flex-direction: column; align-items: center; color: #fff; width: max-content; }
-.logo__marca { width: 13em; height: 7.3em; }
+.logo { display: flex; flex-direction: column; align-items: center; color: #fff; width: max-content; --telhado: #e0242f; }
+.logo__marca { width: 11.5em; height: 6.5em; }
 .logo__nome {
-  font-family: "Nunito", var(--fonte); font-weight: 800;
-  font-size: 4.6em; line-height: 1; letter-spacing: -.01em; margin-top: .02em;
+  font-family: var(--fonte); font-weight: 900; font-stretch: 84%; text-transform: uppercase;
+  font-size: 4.3em; line-height: .82; letter-spacing: .015em; margin-top: .14em;
 }
 .logo__sub {
-  font-family: "Nunito", var(--fonte); font-weight: 700;
-  font-size: 1.02em; letter-spacing: .14em; text-transform: uppercase; margin-top: .45em;
+  display: flex; align-items: center; gap: .6em; align-self: stretch;
+  font-family: var(--fonte); font-weight: 700; font-stretch: 100%; white-space: nowrap;
+  font-size: .86em; letter-spacing: .26em; text-transform: uppercase; margin-top: .9em;
 }
+.logo__sub::before, .logo__sub::after { content: ""; flex: 1; height: .22em; background: var(--vermelho); }
 
 /* Trena: a fita métrica que corre no pé do hero */
 .trena {
