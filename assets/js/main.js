@@ -45,9 +45,13 @@
         temInstagram = true;
         li.className = "obras__insta";
         li.dataset.servico = o.servico || "";
+        var url = o.instagram.split("?")[0];
+        var ehReel = /\/reel\//.test(url);
+        var moldura = document.createElement("div");
+        moldura.className = "obras__moldura";
         var bq = document.createElement("blockquote");
         bq.className = "instagram-media";
-        bq.setAttribute("data-instgrm-permalink", o.instagram.split("?")[0]);
+        bq.setAttribute("data-instgrm-permalink", url);
         bq.setAttribute("data-instgrm-version", "14");
         var a = document.createElement("a");
         a.href = o.instagram;
@@ -55,7 +59,21 @@
         a.rel = "noopener";
         a.textContent = o.titulo || "Ver no Instagram";
         bq.appendChild(a);
-        li.appendChild(bq);
+        moldura.appendChild(bq);
+        li.appendChild(moldura);
+
+        var rodape = document.createElement("div");
+        rodape.className = "obras__rodape";
+        var tipo = document.createElement("span");
+        tipo.textContent = o.servico || (ehReel ? "Vídeo da obra" : "Fotos da obra");
+        var ver = document.createElement("a");
+        ver.href = url;
+        ver.target = "_blank";
+        ver.rel = "noopener";
+        ver.textContent = ehReel ? "Assistir no Instagram" : "Ver no Instagram";
+        rodape.appendChild(tipo);
+        rodape.appendChild(ver);
+        li.appendChild(rodape);
         lista.appendChild(li);
         return;
       }

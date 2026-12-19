@@ -240,8 +240,34 @@ p { margin: 0; }
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
 }
 .obras li[hidden] { display: none; }
-.obras--insta { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
-.obras__insta .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+/* Cards do Instagram: todos do mesmo tamanho. Mostra o cabeçalho e a mídia do post
+   (área quadrada) e corta o resto do embed; o rodapé é nosso. */
+.obras--insta { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: stretch; gap: 1.25rem; }
+.obras__insta {
+  display: flex; flex-direction: column;
+  background: #fff; border-radius: var(--raio); overflow: hidden;
+  border: 1px solid #d6d6d2; border-top: 6px solid var(--vermelho);
+  container-type: inline-size;
+}
+.obras__moldura {
+  height: calc(69px + 100cqw);
+  overflow: hidden; position: relative; background: #fff;
+}
+.obras__moldura .instagram-media {
+  margin: 0 !important; min-width: 0 !important; max-width: none !important;
+  width: calc(100% + 2px) !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; position: relative; left: -1px; top: -1px;
+}
+.obras__rodape {
+  margin-top: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .9rem 1.1rem; border-top: 1px solid #e4e4e1;
+}
+.obras__rodape span { font-weight: 700; color: var(--grafite); }
+.obras__rodape a {
+  font-weight: 700; color: var(--vermelho); text-decoration: none; white-space: nowrap;
+}
+.obras__rodape a:hover { text-decoration: underline; }
 .obras button {
   display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
   text-align: left; font: inherit; color: inherit;
