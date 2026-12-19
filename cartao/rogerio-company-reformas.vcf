@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Rogério;;;
+FN:Rogério - Company Reformas
+ORG:Company Reformas e Acabamentos
+TITLE:Orçamentos e visitas
+TEL;TYPE=CELL,VOICE,pref:+55 11 98804-3085
+TEL;TYPE=CELL,VOICE:+55 11 98515-1798
+EMAIL;TYPE=INTERNET:company.reformaseacabamentos@gmail.com
+URL:https://santohelber.github.io/company-reformas/
+NOTE:Pedreiro e alvenaria, pintura, telhado, hidráulica, drywall, pisos e azulejos, impermeabilização, laje e calhas, restauração.
+END:VCARD
