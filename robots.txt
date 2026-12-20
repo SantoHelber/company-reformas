@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santohelber.github.io/company-reformas/sitemap.xml
